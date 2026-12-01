@@ -9,10 +9,10 @@ REM Works from any directory: Bookmark2html is located through GITHUB_VICTOR_POR
 REM Bookmark folder to export
 set "FOLDER=IT"
 
-REM Candidate Chrome bookmarks files separated by ";": the first one that exists is used.
-REM Recent Chrome versions keep the account bookmarks in AccountBookmarks, older ones in Bookmarks
-set "CHROME_PROFILE=%LOCALAPPDATA%\Google\Chrome\User Data\Profile 4"
-set "BOOKMARKS_FILE=%CHROME_PROFILE%\AccountBookmarks;%CHROME_PROFILE%\Bookmarks"
+REM Chrome profile to export, by the name it shows in Chrome. Not the directory number: that one
+REM follows the creation order and never matches the name, and a profile may be renamed as well.
+REM An unknown name stops the export listing the profiles available
+set "CHROME_PROFILE=2_it_work"
 
 REM This repository (the "." avoids a trailing backslash before a closing quote) and the
 REM generated page inside it
@@ -68,7 +68,7 @@ if /i not "%ANSWER%"=="y" (
     goto finish
 )
 
-java -jar "%BOOKMARK2HTML_JAR%" "%BOOKMARKS_FILE%" "%OUTPUT_FILE%" "%FOLDER%" "%BACKUP_DIR%" "%BACKUPS_TO_KEEP%" "--favicon=%FAVICON%" "--apple-touch-icon=%APPLE_TOUCH_ICON%"
+java -jar "%BOOKMARK2HTML_JAR%" "%CHROME_PROFILE%" "%OUTPUT_FILE%" "%FOLDER%" "%BACKUP_DIR%" "%BACKUPS_TO_KEEP%" "--favicon=%FAVICON%" "--apple-touch-icon=%APPLE_TOUCH_ICON%"
 set "EXIT_CODE=%ERRORLEVEL%"
 if not "%EXIT_CODE%"=="0" goto finish
 

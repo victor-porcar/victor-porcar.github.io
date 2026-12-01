@@ -8,12 +8,12 @@
 # Bookmark folder to export
 FOLDER="IT"
 
-# Chrome profile directory; can be overridden when calling: CHROME_PROFILE=... ./generate-it-bookmarks.sh
-CHROME_PROFILE="${CHROME_PROFILE:-$HOME/.config/google-chrome/Default}"
-
-# Candidate Chrome bookmarks files separated by ";": the first one that exists is used.
-# Recent Chrome versions keep the account bookmarks in AccountBookmarks, older ones in Bookmarks
-BOOKMARKS_FILE="$CHROME_PROFILE/AccountBookmarks;$CHROME_PROFILE/Bookmarks"
+# Chrome profile to export, by the name it shows in Chrome. Not the directory number: that one
+# follows the creation order and never matches the name, and a profile may be renamed as well.
+# An unknown name stops the export listing the profiles available.
+# A profile directory still works here, to export a copy or the profile of another computer:
+# CHROME_PROFILE=... ./generate-it-bookmarks.sh
+CHROME_PROFILE="${CHROME_PROFILE:-2_it_work}"
 
 # This repository and the generated page inside it
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
@@ -97,7 +97,7 @@ if [ "$ANSWER" != "y" ] && [ "$ANSWER" != "Y" ]; then
     finish 0
 fi
 
-if ! java -jar "$BOOKMARK2HTML_JAR" "$BOOKMARKS_FILE" "$OUTPUT_FILE" "$FOLDER" "$BACKUP_DIR" "$BACKUPS_TO_KEEP" \
+if ! java -jar "$BOOKMARK2HTML_JAR" "$CHROME_PROFILE" "$OUTPUT_FILE" "$FOLDER" "$BACKUP_DIR" "$BACKUPS_TO_KEEP" \
         "--favicon=$FAVICON" "--apple-touch-icon=$APPLE_TOUCH_ICON"; then
     finish 1
 fi
